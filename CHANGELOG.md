@@ -3,6 +3,68 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 6.1.0 (2026-12-17)
+
+### ⚠ BREAKING CHANGES
+
+* **ios:** min deployment target has been raised to 13.0
+* **ios:** move to latest iOS lottie SDK. Min iOS SDK is now 12!
+
+### Features
+
+* adjust dynamic properties - color ([455a4d8](https://github.com/farfromrefug/nativescript-lottie/commit/455a4d807a9a696908953d74fb517d4c60e54bef))
+* **android:** native-api-usage ([bb47c1f](https://github.com/farfromrefug/nativescript-lottie/commit/bb47c1f78828fd0fb578891222a94ac92922a116))
+* angular module & vue element ([d87432f](https://github.com/farfromrefug/nativescript-lottie/commit/d87432fc46ab50ab4597ca55087befb0d3744b36))
+* **iOS:** animations rendering now ([6e7653f](https://github.com/farfromrefug/nativescript-lottie/commit/6e7653f201338e6774868a851dcc75ef8a5cdbdb))
+* **iOS:** fixed up onLoaded to fire event ([151d744](https://github.com/farfromrefug/nativescript-lottie/commit/151d744eaa2989db6645ce1827f7418802831ef7))
+* **ios:** move to latest iOS lottie SDK. Min iOS SDK is now 12! ([3b608b6](https://github.com/farfromrefug/nativescript-lottie/commit/3b608b69523d7511f3b8ba8efef4a04a68850eb5))
+* **iOS:** wip ([33a4c2a](https://github.com/farfromrefug/nativescript-lottie/commit/33a4c2afe95af8a80d4d3b6b3973834490a907e6))
+* **iOS:** working ([4169ea0](https://github.com/farfromrefug/nativescript-lottie/commit/4169ea0bcbb43c520538e4b9cf7f85eea71f2433))
+* keyPathColors property (`setColor` as a property) ([440cca8](https://github.com/farfromrefug/nativescript-lottie/commit/440cca8ff90cea0ae5fa6bdb9491258404c5e90b))
+* N 7 and new plugin name ([62ffd86](https://github.com/farfromrefug/nativescript-lottie/commit/62ffd86906728d826145e9a501aab7e741355162))
+* **svelte5:** add `register()` and export `LottieAttributes` from the svelte5 entry ([790b513](https://github.com/farfromrefug/nativescript-lottie/commit/790b51302381920f79b80e08a90e3e4425a21a29))
+* **svelte5:** type the `<lottie>` element attributes for svelte-check ([a096bec](https://github.com/farfromrefug/nativescript-lottie/commit/a096becb79777e68a755cd90362f83c045e59c33))
+
+### Bug Fixes
+
+* added strech property. Sizing now behaves like N Image ([fb3c4b3](https://github.com/farfromrefug/nativescript-lottie/commit/fb3c4b38624430e50afd1201b838b63e89fa99ef))
+* **android:** better loading ([af7a3f8](https://github.com/farfromrefug/nativescript-lottie/commit/af7a3f8818e755fbe9d067cc08d6f764ee77757f))
+* **android:** bump native lib version to fix build issue with bintray ([aad37e3](https://github.com/farfromrefug/nativescript-lottie/commit/aad37e3d0b9f463b9dbccd59598666babd9e4af3))
+* **android:** cleanup and profilling ([3ef3073](https://github.com/farfromrefug/nativescript-lottie/commit/3ef3073cec6c4d17b76d4e56af9aca5da820cb08))
+* **android:** correctly allow override of appcompat version ([492a84f](https://github.com/farfromrefug/nativescript-lottie/commit/492a84fd62f40d5a20dcd5b99646e84b7451ac0b))
+* **android:** dont include appCompat to try and prevent users issues ([07d83ed](https://github.com/farfromrefug/nativescript-lottie/commit/07d83ed897b1f2e1f1265c1e610075a6540d2986))
+* **android:** for now isAnimating does not seem to work ([c4216cc](https://github.com/farfromrefug/nativescript-lottie/commit/c4216ccc3b8df0153fe7f78f97e9675a8e4acd0f))
+* **android:** lottie does not support clearing animation (src=null) ([1673898](https://github.com/farfromrefug/nativescript-lottie/commit/167389845701a9f49958596dddc9a134986cf78c))
+* **android:** native-api-usage fix ([102bd03](https://github.com/farfromrefug/nativescript-lottie/commit/102bd035caceb1380bb2dad9a194a7ff90192770))
+* **android:** potential memory leak fix ([5781576](https://github.com/farfromrefug/nativescript-lottie/commit/5781576cdb48c2a5acb39cc204f0801ab6fa1ef7))
+* **android:** revert broken change ([fc764cc](https://github.com/farfromrefug/nativescript-lottie/commit/fc764cc288819096d7847635979fba76d822fbc1))
+* **android:** src is now loaded sync. You can change the behavior with the new `async` property ([f1c9b0d](https://github.com/farfromrefug/nativescript-lottie/commit/f1c9b0dbe7af6b2052a11b275fb82165afe07098))
+* **android:** sync JSON loading never set LottieCompositionFactory and passed wrong args ([7a0c412](https://github.com/farfromrefug/nativescript-lottie/commit/7a0c412e4caaa63a3efdf6499de1b2ee587b5d4a)), closes [#114](https://github.com/farfromrefug/nativescript-lottie/issues/114)
+* **android:** upgrade native lib version ([251f775](https://github.com/farfromrefug/nativescript-lottie/commit/251f7750b351ff66bd026773a040974098752b9b))
+* better handle of completion block ([4c60077](https://github.com/farfromrefug/nativescript-lottie/commit/4c600774d3a56b64171a2fe541f172127ed53ff6))
+* BREAKING CHANGE renamed `setOpacityValueDelegateForKeyPath` to `setOpacity` and `setColorValueDelegateForKeyPath` to `setColor` ([d10efc1](https://github.com/farfromrefug/nativescript-lottie/commit/d10efc1f63db0299ebdce56e0ad3876075421b41))
+* clear animation on null src ([f910c8f](https://github.com/farfromrefug/nativescript-lottie/commit/f910c8fab9a9ac3df6f9db68bfaf1a64f5ea0a73))
+* esm using import for tree shaking ([7d66c01](https://github.com/farfromrefug/nativescript-lottie/commit/7d66c01ab9dc40ca0e1023793005c0afbb47a41b))
+* full esm support ([29dfd63](https://github.com/farfromrefug/nativescript-lottie/commit/29dfd63255c29b59a8b5d73e365cc8161f83faff))
+* **ios:** ensure animation start playing on src change with autoPlay ([88c42a7](https://github.com/farfromrefug/nativescript-lottie/commit/88c42a73b8f422cd52b7d6e09c1d7ac4820bc1dd))
+* **ios:** for now rollback to old lottie which supports ios < 12 ([843d4c7](https://github.com/farfromrefug/nativescript-lottie/commit/843d4c7d806b34038982e24b94e93a1a4a08cc99))
+* **ios:** multiple iOS fixes ([7bcc9df](https://github.com/farfromrefug/nativescript-lottie/commit/7bcc9dfc67a7ee9752e0da307ae1a75a64458d9a))
+* **ios:** try to fix animation not playing after navigation ([06fcb0b](https://github.com/farfromrefug/nativescript-lottie/commit/06fcb0b6f84eba74872c76130167f2647b8bee2a))
+* **iOS:** unhandled transient rejection ([9b86f92](https://github.com/farfromrefug/nativescript-lottie/commit/9b86f9261d85e7adde0da671c17681808842047e))
+* **ios:** update to latest sdk ([3c0ae8a](https://github.com/farfromrefug/nativescript-lottie/commit/3c0ae8a5cbe75ba30108dc4b219767f7be7c742e))
+* **iOS:** update to reflect rename of swift class ([4c3c71b](https://github.com/farfromrefug/nativescript-lottie/commit/4c3c71b7fffc60fadcdd9c4b63311f995be20b09))
+* **ios:** updated native SDK ([90c4b35](https://github.com/farfromrefug/nativescript-lottie/commit/90c4b3577049c986c9c16e4e302b9a6856fb2a1a))
+* **ios:** use branch for pod repo to prevent future errors ([f7acb26](https://github.com/farfromrefug/nativescript-lottie/commit/f7acb267ce73e2f04c34f5a625e4115bd844a9ad))
+* **ios:** working dotLottie files ([648d326](https://github.com/farfromrefug/nativescript-lottie/commit/648d326271fc22785f490d2ad9b831b1c8d96194))
+* **ios:** wrong podfile ([3cd226c](https://github.com/farfromrefug/nativescript-lottie/commit/3cd226c168d3daed95cb73a43bc388178ec952bd))
+* loading files like `MyFile.json` should be seen as res ([0cbc934](https://github.com/farfromrefug/nativescript-lottie/commit/0cbc934e2235c1d02dbbfd6481abf42ed64d4ca7))
+* make progress a property ([e01042a](https://github.com/farfromrefug/nativescript-lottie/commit/e01042a21b0d1edba07e6dba49e61045c7d5e6fd))
+* quick fix after merge ([be969e9](https://github.com/farfromrefug/nativescript-lottie/commit/be969e94ccb0a19cdc4c919cbc0e7fa8ad3704d4))
+* sideEffects for tree shacking ([c38c7f1](https://github.com/farfromrefug/nativescript-lottie/commit/c38c7f1768908cac45fb6577f892e2c5edc188dc))
+* src not being loaded ([85f1daf](https://github.com/farfromrefug/nativescript-lottie/commit/85f1daf45125e2f672a5e1b45bf801ab9b4055c3))
+* update deps and support dotLottie files ([3c47fe3](https://github.com/farfromrefug/nativescript-lottie/commit/3c47fe309246be248ef0d38ccd2ef328652f2c1e))
+* use color filter to set color on android ([eafce16](https://github.com/farfromrefug/nativescript-lottie/commit/eafce16b97a0d844f3c50b40c437efebd3406e5a))
+
 # [6.0.0](https://github.com/farfromrefug/nativescript-lottie/compare/v5.0.11...v6.0.0) (2024-03-21)
 
 ### Bug Fixes

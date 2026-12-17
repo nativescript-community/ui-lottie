@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 6.1.0 (2026-12-17)
+
+### Features
+
+* **svelte5:** add `register()` and export `LottieAttributes` from the svelte5 entry ([790b513](https://github.com/farfromrefug/nativescript-lottie/commit/790b51302381920f79b80e08a90e3e4425a21a29))
+* **svelte5:** type the `<lottie>` element attributes for svelte-check ([a096bec](https://github.com/farfromrefug/nativescript-lottie/commit/a096becb79777e68a755cd90362f83c045e59c33))
+
 # [6.0.0](https://github.com/farfromrefug/nativescript-lottie/compare/v5.0.11...v6.0.0) (2024-03-21)
 
 ### Bug Fixes
