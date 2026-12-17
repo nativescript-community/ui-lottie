@@ -3,7 +3,7 @@ import { registerElement } from '@nativescript/angular';
 // @ts-ignore
 import { LottieView } from '@nativescript-community/ui-lottie';
 
-@Directive({ selector: 'LottieView' })
+@Directive({ selector: 'LottieView', standalone: false })
 export class LottieViewDirective {}
 
 @NgModule({
