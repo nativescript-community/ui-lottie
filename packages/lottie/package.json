@@ -19,7 +19,7 @@
         "build.win": "npm run tsc-win",
         "build.all": "npm run build && npm run build.angular",
         "build.angular": "ng-packagr -p ../../src/lottie/angular/ng-package.json -c ../../src/lottie/angular/tsconfig.json && rm angular/.npmignore",
-        "clean": "rimraf ./*.d.ts ./*.js ./*.js.map"
+        "clean": "rimraf ./*.d.ts ./*.js ./*.js.map ./svelte5"
     },
     "repository": {
         "type": "git",
