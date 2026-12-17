@@ -12,7 +12,7 @@
         }
     },
     "scripts": {
-        "tsc": "cpy ../../src/lottie/index.d.ts ./ && cpy 'svelte5/index.d.ts' '../../packages/lottie' --parents --cwd=../../src/lottie && tsc -d",
+        "tsc": "cpy ../../src/lottie/index.d.ts ./ && tsc -d",
         "readme": "readme generate -c ../../tools/readme/blueprint.json",
         "build": "npm run tsc",
         "build.watch": "npm run tsc -- -w",

@@ -148,42 +148,43 @@ This will install and register `LottieView` component to your `Vue` instance and
 
 ## NativeScript Svelte 5
 
-The plugin ships the typings of the `<lottie>` element for svelte-check, so an app does not have to write them. The element is registered by the app, the plugin only brings the types:
+For an app using `@nativescript-community/svelte-native` 5. One import registers the `<lottie>` element and types its attributes for svelte-check, no hand written typings needed:
 
 ```ts
 // app/main.ts
-import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import { register } from '@nativescript-community/ui-lottie/svelte5';
 
-registerNativeViewElement('lottie', () => require('@nativescript-community/ui-lottie').LottieView);
-```
-
-```ts
-// a `.d.ts` of the app (for example `app/typings/lottie.d.ts`): a type-only import, nothing is bundled
-import type {} from '@nativescript-community/ui-lottie/svelte5';
+register();
 ```
 
 ```svelte
-<lottie src="~/assets/lottie/firework.lottie" autoPlay loop={false} width="100%" height={400} on:compositionLoaded={(args) => console.log(args.composition)} />
+<lottie src="~/assets/lottie/firework.lottie" autoPlay={true} loop={false} width="100%" height={400} on:compositionLoaded={(args) => console.log(args.composition)}></lottie>
 ```
 
-Every attribute is typed from `LottieProperties` (also exported by the plugin), `on:compositionLoaded` is Android only.
+Every attribute is typed from `LottieProperties` (also exported by the plugin). `on:compositionLoaded` is Android only.
+
+`register()` loads the plugin only when the tag is first used. `@nativescript-community/svelte-native` is not a dependency of the plugin: the app brings it.
 
 ### Another tag name
 
-The typings are declared for the tag `lottie`. If you register the view under another name, add it to the JSX elements yourself with the `LottieAttributes` interface:
+To use the element under another name, register it yourself and add that name to the JSX elements with the exported `LottieAttributes`:
 
 ```ts
-// registered with `registerNativeViewElement('mylottie', () => LottieView)`
-import type {} from '@nativescript-community/ui-lottie/svelte5';
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { LottieAttributes } from '@nativescript-community/ui-lottie/svelte5';
+
+registerNativeViewElement('lottieView', () => require('@nativescript-community/ui-lottie').LottieView);
 
 declare global {
     namespace svelteNative.JSX {
         interface IntrinsicElements {
-            mylottie: LottieAttributes;
+            lottieView: LottieAttributes;
         }
     }
 }
 ```
+
+At runtime svelte-native lower-cases the registered name, so `<lottieView>` and `<lottieview>` are the same element. svelte-check is case sensitive: the tag in a template must be written exactly as the key of `IntrinsicElements` (`<lottieView>` here) to be typed, `<lottieview>` is accepted but not checked.
 
 ---
 
