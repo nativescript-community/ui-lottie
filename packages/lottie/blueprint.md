@@ -146,6 +146,47 @@ This will install and register `LottieView` component to your `Vue` instance and
 
 ---
 
+## NativeScript Svelte 5
+
+The plugin ships the typings of the `<lottie>` element for svelte-check, so an app does not have to write them. The element is registered by the app, the plugin only brings the types:
+
+```ts
+// app/main.ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+
+registerNativeViewElement('lottie', () => require('@nativescript-community/ui-lottie').LottieView);
+```
+
+```ts
+// a `.d.ts` of the app (for example `app/typings/lottie.d.ts`): a type-only import, nothing is bundled
+import type {} from '@nativescript-community/ui-lottie/svelte5';
+```
+
+```svelte
+<lottie src="~/assets/lottie/firework.lottie" autoPlay loop={false} width="100%" height={400} on:compositionLoaded={(args) => console.log(args.composition)} />
+```
+
+Every attribute is typed from `LottieProperties` (also exported by the plugin), `on:compositionLoaded` is Android only.
+
+### Another tag name
+
+The typings are declared for the tag `lottie`. If you register the view under another name, add it to the JSX elements yourself with the `LottieAttributes` interface:
+
+```ts
+// registered with `registerNativeViewElement('mylottie', () => LottieView)`
+import type {} from '@nativescript-community/ui-lottie/svelte5';
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            mylottie: LottieAttributes;
+        }
+    }
+}
+```
+
+---
+
 ## Assets
 
 :fire: You can find animations in the `sample-effects` folder.

@@ -12,14 +12,14 @@
         }
     },
     "scripts": {
-        "tsc": "cpy ../../src/lottie/index.d.ts ./ && tsc -d",
+        "tsc": "cpy ../../src/lottie/index.d.ts ./ && cpy 'svelte5/index.d.ts' '../../packages/lottie' --parents --cwd=../../src/lottie && tsc -d",
         "readme": "readme generate -c ../../tools/readme/blueprint.json",
         "build": "npm run tsc",
         "build.watch": "npm run tsc -- -w",
         "build.win": "npm run tsc-win",
         "build.all": "npm run build && npm run build.angular",
         "build.angular": "ng-packagr -p ../../src/lottie/angular/ng-package.json -c ../../src/lottie/angular/tsconfig.json && rm angular/.npmignore",
-        "clean": "rimraf ./*.d.ts ./*.js ./*.js.map"
+        "clean": "rimraf ./*.d.ts ./*.js ./*.js.map ./svelte5"
     },
     "repository": {
         "type": "git",

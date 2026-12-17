@@ -1,4 +1,7 @@
-import { Color, View } from '@nativescript/core';
+import { Color, EventData, View } from '@nativescript/core';
+import { LottieProperties } from './index.common';
+
+export { type LottieProperties } from './index.common';
 
 export enum RenderMode {
     AUTOMATIC,
@@ -9,6 +12,18 @@ export enum RenderMode {
 export interface KeyPathColors {
     [k: string]: Color | string;
 }
+
+/**
+ * (Android only) The data of the `compositionLoaded` event.
+ */
+export interface CompositionLoadedEventData extends EventData {
+    /**
+     * The loaded `com.airbnb.lottie.LottieComposition`
+     */
+    composition: any;
+}
+
+export interface LottieView extends LottieProperties {}
 
 export class LottieView extends View {
     /**
@@ -24,45 +39,9 @@ export class LottieView extends View {
     constructor();
 
     /**
-     * Flag determining whether the animation should start playing as soon as the view is ready.
-     */
-    autoPlay: boolean;
-
-    /**
-     * Block to be executed upon completion of the animation.
-     * The animation is considered complete when it finishes playing and is no longer looping.
-     */
-    completionBlock: (animationFinished: boolean) => void;
-
-    /**
-     * (iOS only) The current UIViewContentMode.
-     */
-    contentMode: any;
-
-    /**
      * The duration of the animation.
      */
     readonly duration: number | undefined;
-
-    /**
-     * Flag determining whether the animation should loop or not.
-     */
-    loop: boolean;
-
-    /**
-     * The current progress of the animation.
-     */
-    progress: number | undefined;
-
-    /**
-     * The current speed of the animation.
-     */
-    speed: number | undefined;
-
-    /**
-     * The current source of the animation.
-     */
-    src: string | undefined;
 
     /**
      * (Android) Cancels the animation.
